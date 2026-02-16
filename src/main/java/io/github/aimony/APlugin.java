@@ -6,6 +6,8 @@ import io.github.aimony.boom.DetonatorListener;
 import io.github.aimony.fakemsg.FakeMsgCommand;
 import io.github.aimony.soulsword.KillListener;
 import io.github.aimony.soulsword.SoulGiveCommand;
+import io.github.aimony.soulsword.SoulSwordEffectTask;
+import io.github.aimony.soulsword.SoulSwordListener;
 import io.github.aimony.soulsword.SoulSwordUtil;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -47,6 +49,12 @@ public class APlugin extends JavaPlugin {
 
         // 注册击杀监听器
         getServer().getPluginManager().registerEvents(new KillListener(), this);
+        
+        // 注册灵魂剑吸血与技能监听器
+        getServer().getPluginManager().registerEvents(new SoulSwordListener(), this);
+        
+        // 启动灵魂剑特效任务 (每 2 tick 运行一次，更加流畅)
+        new SoulSwordEffectTask().runTaskTimer(this, 0L, 2L);
 
         // 注册三重斜杠命令监听器
         getServer().getPluginManager().registerEvents(new TripleSlashCommandListener(), this);

@@ -60,6 +60,9 @@ public class SoulSwordUtil {
 
         // 设置 Lore
         updateLore(meta, 0);
+        
+        // 初始化攻击伤害
+        updateAttackDamage(meta, 0);
 
         sword.setItemMeta(meta);
         return sword;
@@ -98,7 +101,30 @@ public class SoulSwordUtil {
     }
 
     /**
-     * 增加击杀计数并更新 Lore
+     * 更新物品的攻击伤害属性
+     */
+    private static void updateAttackDamage(ItemMeta meta, int killCount) {
+        // 基础伤害 (钻石剑默认为 7)
+        double baseDamage = 7.0;
+        double bonusDamage = killCount * 1.0; // 1 灵魂 = 1 攻击力
+        double amount = baseDamage + bonusDamage;
+        
+        // 清除旧的属性修饰符
+        meta.removeAttributeModifier(org.bukkit.attribute.Attribute.GENERIC_ATTACK_DAMAGE);
+        
+        // 添加新的属性修饰符
+        org.bukkit.attribute.AttributeModifier modifier = new org.bukkit.attribute.AttributeModifier(
+                java.util.UUID.randomUUID(),
+                "generic.attackDamage",
+                amount,
+                org.bukkit.attribute.AttributeModifier.Operation.ADD_NUMBER,
+                org.bukkit.inventory.EquipmentSlot.HAND
+        );
+        meta.addAttributeModifier(org.bukkit.attribute.Attribute.GENERIC_ATTACK_DAMAGE, modifier);
+    }
+
+    /**
+     * 增加击杀计数并更新属性
      */
     public static void incrementKillCount(ItemStack item) {
         if (!isSoulSword(item)) {
@@ -109,15 +135,41 @@ public class SoulSwordUtil {
         int currentCount = getKillCount(item);
         int newCount = currentCount + 1;
 
-        // 更新计数
+        setKillCount(item, meta, newCount);
+    }
+    
+    /**
+     * 消耗灵魂
+     * @return 如果成功消耗返回 true，否则返回 false
+     */
+    public static boolean consumeSouls(ItemStack item, int amount) {
+        if (!isSoulSword(item)) {
+            return false;
+        }
+        
+        int currentCount = getKillCount(item);
+        if (currentCount < amount) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        setKillCount(item, meta, currentCount - amount);
+        return true;
+    }
+
+    private static void setKillCount(ItemStack item, ItemMeta meta, int count) {
+        // 更新 NBT
         meta.getPersistentDataContainer().set(
                 killCountKey,
                 PersistentDataType.INTEGER,
-                newCount
+                count
         );
 
+        // 更新 属性
+        updateAttackDamage(meta, count);
+
         // 更新 Lore
-        updateLore(meta, newCount);
+        updateLore(meta, count);
 
         item.setItemMeta(meta);
     }
@@ -131,12 +183,19 @@ public class SoulSwordUtil {
         // 添加击杀计数
         lore.add(Component.text("§c💀 已吞噬灵魂: " + count)
                 .decoration(TextDecoration.ITALIC, false));
+        
+        // 显示当前攻击力增益
+        lore.add(Component.text("§4⚔ 攻击力加成: +" + count)
+                .decoration(TextDecoration.ITALIC, false));
 
         // 添加额外描述
         lore.add(Component.empty());
-        lore.add(Component.text("每次击杀都会增强此剑的力量")
-                .color(NamedTextColor.GRAY)
-                .decoration(TextDecoration.ITALIC, true));
+        lore.add(Component.text("被动: 攻击时概率吸取生命")
+                .color(NamedTextColor.RED)
+                .decoration(TextDecoration.ITALIC, false));
+        lore.add(Component.text("主动: 右键释放灵魂冲击波 (消耗10灵魂)")
+                .color(NamedTextColor.GOLD)
+                .decoration(TextDecoration.ITALIC, false));
 
         meta.lore(lore);
     }
