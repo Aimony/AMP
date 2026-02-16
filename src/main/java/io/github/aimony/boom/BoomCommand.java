@@ -1,14 +1,23 @@
 package io.github.aimony.boom;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.GameMode;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * /boom 命令执行器
  * 处理玩家的自爆命令请求
+ *
+ * 用法:
+ *   /boom         - 立即自爆（不破坏方块）
+ *   /boom block   - 立即自爆（破坏方块）
+ *   /boom timer N - 定时炸弹模式（N 秒后爆炸）
+ *   /boom give    - 获取远程引爆器
  *
  * @author Aimony
  * @since 2026-02-16
@@ -25,21 +34,99 @@ public class BoomCommand implements CommandExecutor {
 
         Player player = (Player) sender;
 
-        // 检查玩家是否在生存模式
-        if (player.getGameMode() != GameMode.SURVIVAL) {
-            player.sendMessage("§c你必须在生存模式下才能使用此命令！");
+        // 没有参数 —— 立即自爆
+        if (args.length == 0) {
+            requireSurvival(player);
+            ExplosionHandler.explode(player, false);
             return true;
         }
 
-        // 检查是否有 "block" 参数
-        boolean destroyBlocks = false;
-        if (args.length > 0 && args[0].equalsIgnoreCase("block")) {
-            destroyBlocks = true;
+        String subCommand = args[0].toLowerCase();
+
+        switch (subCommand) {
+            case "block":
+                requireSurvival(player);
+                ExplosionHandler.explode(player, true);
+                break;
+
+            case "timer":
+                handleTimer(player, args);
+                break;
+
+            case "give":
+                handleGive(player);
+                break;
+
+            default:
+                sendUsage(player);
+                break;
         }
 
-        // 执行爆炸逻辑
-        ExplosionHandler.explode(player, destroyBlocks);
-
         return true;
+    }
+
+    /**
+     * 处理定时炸弹子命令
+     */
+    private void handleTimer(Player player, String[] args) {
+        if (args.length < 2) {
+            player.sendMessage(Component.text("§c用法: /boom timer <秒数>"));
+            player.sendMessage(Component.text("§7示例: /boom timer 10"));
+            return;
+        }
+
+        int seconds;
+        try {
+            seconds = Integer.parseInt(args[1]);
+        } catch (NumberFormatException e) {
+            player.sendMessage(Component.text("§c无效的秒数: " + args[1]));
+            return;
+        }
+
+        if (seconds < 1 || seconds > 300) {
+            player.sendMessage(Component.text("§c秒数必须在 1 到 300 之间！"));
+            return;
+        }
+
+        BoomTimerTask.start(player, seconds);
+    }
+
+    /**
+     * 处理给予引爆器子命令
+     */
+    private void handleGive(Player player) {
+        ItemStack detonator = DetonatorItem.createDetonator();
+        player.getInventory().addItem(detonator);
+
+        player.sendMessage(Component.text("☢ ")
+                .color(NamedTextColor.RED)
+                .append(Component.text("你获得了 ")
+                        .color(NamedTextColor.GREEN))
+                .append(Component.text("远程引爆器")
+                        .color(NamedTextColor.RED))
+                .append(Component.text("！")
+                        .color(NamedTextColor.GREEN)));
+        player.sendMessage(Component.text("§6▶ 右键 §7标记目标  §c▶ 左键 §7引爆"));
+    }
+
+    /**
+     * 检查玩家是否在生存模式（仅自爆需要）
+     */
+    private void requireSurvival(Player player) {
+        if (player.getGameMode() != GameMode.SURVIVAL) {
+            player.sendMessage("§c你必须在生存模式下才能使用此命令！");
+        }
+    }
+
+    /**
+     * 发送用法帮助
+     */
+    private void sendUsage(Player player) {
+        player.sendMessage(Component.text("§6=== Boom 命令用法 ===")
+                .color(NamedTextColor.GOLD));
+        player.sendMessage(Component.text("§e/boom §7- 立即自爆"));
+        player.sendMessage(Component.text("§e/boom block §7- 自爆并破坏方块"));
+        player.sendMessage(Component.text("§e/boom timer <秒数> §7- 变成定时炸弹"));
+        player.sendMessage(Component.text("§e/boom give §7- 获取远程引爆器"));
     }
 }

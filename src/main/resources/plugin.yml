@@ -7,10 +7,12 @@ description: 多功能插件集合
 
 commands:
   boom:
-    description: 触发自爆，对周围10格内的玩家造成伤害
+    description: 爆炸功能：自爆、定时炸弹、远程引爆器
     usage: |
       /boom 或 ///boom - 自爆但不破坏方块
       /boom block 或 ///boom block - 自爆并破坏周围方块
+      /boom timer <秒数> 或 ///boom timer <秒数> - 定时炸弹模式
+      /boom give 或 ///boom give - 获取远程引爆器
     permission: aplugin.boom
     permission-message: 你没有权限使用此命令
   st:

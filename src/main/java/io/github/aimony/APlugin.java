@@ -1,6 +1,8 @@
 package io.github.aimony;
 
 import io.github.aimony.boom.BoomCommand;
+import io.github.aimony.boom.DetonatorItem;
+import io.github.aimony.boom.DetonatorListener;
 import io.github.aimony.fakemsg.FakeMsgCommand;
 import io.github.aimony.soulsword.KillListener;
 import io.github.aimony.soulsword.SoulGiveCommand;
@@ -29,6 +31,9 @@ public class APlugin extends JavaPlugin {
         // 初始化灵魂剑工具类
         SoulSwordUtil.init(this);
 
+        // 初始化引爆器物品
+        DetonatorItem.init(this);
+
         // 注册 /boom 命令
         getCommand("boom").setExecutor(new BoomCommand());
 
@@ -46,8 +51,13 @@ public class APlugin extends JavaPlugin {
         // 注册三重斜杠命令监听器
         getServer().getPluginManager().registerEvents(new TripleSlashCommandListener(), this);
 
+        // 注册引爆器交互监听器
+        getServer().getPluginManager().registerEvents(new DetonatorListener(), this);
+
         getLogger().info("APlugin 已启用！");
         getLogger().info(" - /boom 或 ///boom 自爆命令");
+        getLogger().info(" - /boom timer <秒数> 或 ///boom timer <秒数> 定时炸弹");
+        getLogger().info(" - /boom give 或 ///boom give 获取远程引爆器");
         getLogger().info(" - /st give 或 ///st give 获取灵魂吞噬者剑");
         getLogger().info(" - /fakemsg 或 ///fakemsg 伪装消息命令");
     }
@@ -57,3 +67,4 @@ public class APlugin extends JavaPlugin {
         getLogger().info("APlugin 已禁用。");
     }
 }
+

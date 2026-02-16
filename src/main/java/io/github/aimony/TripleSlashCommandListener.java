@@ -61,12 +61,9 @@ public class TripleSlashCommandListener implements Listener {
             return;
         }
 
-        // 直接使用 Bukkit 执行原始命令
-        if (argsString.trim().equalsIgnoreCase("block")) {
-            player.performCommand("boom block");
-        } else {
-            player.performCommand("boom");
-        }
+        // 直接转发所有参数给 /boom 命令
+        String fullCommand = argsString.trim().isEmpty() ? "boom" : "boom " + argsString.trim();
+        player.performCommand(fullCommand);
     }
 
     private void handleSoulTrackerCommand(Player player, String argsString) {

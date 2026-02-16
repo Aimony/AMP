@@ -84,6 +84,50 @@ public class ExplosionHandler {
     }
 
     /**
+     * 在指定位置执行爆炸（远程引爆）
+     * 不杀死引爆者，只对范围内实体造成距离衰减伤害
+     *
+     * @param location      爆炸中心位置
+     * @param detonator     引爆者（不会被爆炸杀死）
+     * @param destroyBlocks 是否破坏方块
+     */
+    public static void explodeAt(Location location, Player detonator, boolean destroyBlocks) {
+        World world = location.getWorld();
+
+        // 播放爆炸音效和粒子效果
+        world.playSound(location, Sound.ENTITY_GENERIC_EXPLODE, 4.0f, 1.0f);
+        world.spawnParticle(Particle.EXPLOSION_HUGE, location, 3, 0.5, 0.5, 0.5, 0);
+        world.spawnParticle(Particle.FLAME, location, 50, 2, 2, 2, 0.1);
+
+        if (destroyBlocks) {
+            world.createExplosion(location, 4.0f, false, true);
+        }
+
+        // 广播消息
+        world.getPlayers().forEach(p -> {
+            double dist = p.getLocation().distance(location);
+            if (dist <= EXPLOSION_RADIUS) {
+                p.sendMessage("§c💥 " + detonator.getName() + " §c远程引爆了一个目标！");
+            }
+        });
+
+        // 对范围内的实体造成伤害
+        for (Entity entity : world.getNearbyEntities(location, EXPLOSION_RADIUS, EXPLOSION_RADIUS, EXPLOSION_RADIUS)) {
+            if (entity instanceof Player) {
+                Player target = (Player) entity;
+                double distance = target.getLocation().distance(location);
+
+                if (distance <= EXPLOSION_RADIUS) {
+                    double damage = calculateDamage(distance);
+                    double newHealth = Math.max(0, target.getHealth() - damage);
+                    target.setHealth(newHealth);
+                    target.sendMessage(String.format("§c你受到了 %.1f 点远程爆炸伤害！", damage));
+                }
+            }
+        }
+    }
+
+    /**
      * 根据距离计算伤害值
      * 距离越近伤害越高，呈线性递减
      *
