@@ -1,0 +1,48 @@
+package io.github.aimony;
+
+import io.github.aimony.commands.SoulGiveCommand;
+import io.github.aimony.listeners.KillListener;
+import io.github.aimony.utils.SoulSwordUtil;
+import org.bukkit.plugin.java.JavaPlugin;
+
+/**
+ * APlugin 主类
+ * 整合多个功能模块的 Bukkit 插件
+ *
+ * @author Aimony
+ * @since 2026-02-16
+ */
+public class APlugin extends JavaPlugin {
+
+    private static APlugin instance;
+
+    public static APlugin getInstance() {
+        return instance;
+    }
+
+    @Override
+    public void onEnable() {
+        instance = this;
+
+        // 初始化灵魂剑工具类
+        SoulSwordUtil.init(this);
+
+        // 注册 /boom 命令
+        getCommand("boom").setExecutor(new BoomCommand());
+
+        // 注册 /st 命令
+        getCommand("st").setExecutor(new SoulGiveCommand());
+
+        // 注册击杀监听器
+        getServer().getPluginManager().registerEvents(new KillListener(), this);
+
+        getLogger().info("APlugin 已启用！");
+        getLogger().info(" - /boom 自爆命令");
+        getLogger().info(" - /st give 获取灵魂吞噬者剑");
+    }
+
+    @Override
+    public void onDisable() {
+        getLogger().info("APlugin 已禁用。");
+    }
+}

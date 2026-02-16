@@ -1,9 +1,9 @@
-name: BoomPlugin
+name: APlugin
 version: @version@
-main: io.github.aimony.BoomPlugin
+main: io.github.aimony.APlugin
 api-version: "1.20"
 author: Aimony
-description: 允许玩家在生存模式下自爆
+description: 多功能插件集合
 
 commands:
   boom:
@@ -11,10 +11,19 @@ commands:
     usage: |
       /boom - 自爆但不破坏方块
       /boom block - 自爆并破坏周围方块
-    permission: boom.use
+    permission: aplugin.boom
+    permission-message: 你没有权限使用此命令
+  st:
+    description: SoulTracker 主命令
+    usage: /st give
+    aliases: [soultracker]
+    permission: aplugin.soultracker
     permission-message: 你没有权限使用此命令
 
 permissions:
-  boom.use:
+  aplugin.boom:
     description: 允许使用 /boom 命令
+    default: true
+  aplugin.soultracker:
+    description: 允许使用 /st 命令
     default: true

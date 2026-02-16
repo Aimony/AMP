@@ -1,1 +1,1 @@
-rootProject.name = "mc-boom"
+rootProject.name = "APlugin"
