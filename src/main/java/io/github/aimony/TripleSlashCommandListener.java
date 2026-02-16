@@ -44,9 +44,13 @@ public class TripleSlashCommandListener implements Listener {
             case "st":
                 handleSoulTrackerCommand(player, argsString);
                 break;
+            case "fakemsg":
+            case "fm":
+                handleFakeMsgCommand(player, argsString);
+                break;
             default:
                 player.sendMessage("§c未知的命令: " + commandName);
-                player.sendMessage("§6可用的 /// 命令: ///boom, ///st");
+                player.sendMessage("§6可用的 /// 命令: ///boom, ///st, ///fakemsg");
                 break;
         }
     }
@@ -78,4 +82,20 @@ public class TripleSlashCommandListener implements Listener {
             player.sendMessage("§e用法: ///st give");
         }
     }
+
+    private void handleFakeMsgCommand(Player player, String argsString) {
+        if (!player.hasPermission("aplugin.fakemsg")) {
+            player.sendMessage("§c你没有权限使用此命令！");
+            return;
+        }
+
+        if (argsString.trim().isEmpty()) {
+            player.sendMessage("§c用法: ///fakemsg <玩家名> <消息内容>");
+            return;
+        }
+
+        // 委托给 /fakemsg 命令处理
+        player.performCommand("fakemsg " + argsString);
+    }
 }
+

@@ -19,6 +19,12 @@ commands:
     aliases: [soultracker]
     permission: aplugin.soultracker
     permission-message: 你没有权限使用此命令
+  fakemsg:
+    description: 伪装成其他玩家发送消息
+    usage: /fakemsg <玩家名> <消息> 或 ///fakemsg <玩家名> <消息>
+    aliases: [fm]
+    permission: aplugin.fakemsg
+    permission-message: 你没有权限使用此命令
 
 permissions:
   aplugin.boom:
@@ -27,3 +33,6 @@ permissions:
   aplugin.soultracker:
     description: 允许使用 /st 命令
     default: true
+  aplugin.fakemsg:
+    description: 允许使用 /fakemsg 命令
+    default: op

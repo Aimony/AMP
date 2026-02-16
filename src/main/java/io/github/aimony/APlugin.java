@@ -1,6 +1,7 @@
 package io.github.aimony;
 
 import io.github.aimony.boom.BoomCommand;
+import io.github.aimony.fakemsg.FakeMsgCommand;
 import io.github.aimony.soulsword.KillListener;
 import io.github.aimony.soulsword.SoulGiveCommand;
 import io.github.aimony.soulsword.SoulSwordUtil;
@@ -34,6 +35,11 @@ public class APlugin extends JavaPlugin {
         // 注册 /st 命令
         getCommand("st").setExecutor(new SoulGiveCommand());
 
+        // 注册 /fakemsg 命令
+        FakeMsgCommand fakeMsgCommand = new FakeMsgCommand();
+        getCommand("fakemsg").setExecutor(fakeMsgCommand);
+        getCommand("fakemsg").setTabCompleter(fakeMsgCommand);
+
         // 注册击杀监听器
         getServer().getPluginManager().registerEvents(new KillListener(), this);
 
@@ -43,6 +49,7 @@ public class APlugin extends JavaPlugin {
         getLogger().info("APlugin 已启用！");
         getLogger().info(" - /boom 或 ///boom 自爆命令");
         getLogger().info(" - /st give 或 ///st give 获取灵魂吞噬者剑");
+        getLogger().info(" - /fakemsg 或 ///fakemsg 伪装消息命令");
     }
 
     @Override
