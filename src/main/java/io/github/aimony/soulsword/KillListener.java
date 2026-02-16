@@ -1,6 +1,5 @@
-package io.github.aimony.listeners;
+package io.github.aimony.soulsword;
 
-import io.github.aimony.utils.SoulSwordUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;

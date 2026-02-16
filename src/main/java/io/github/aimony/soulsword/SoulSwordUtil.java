@@ -1,4 +1,4 @@
-package io.github.aimony.utils;
+package io.github.aimony.soulsword;
 
 import io.github.aimony.APlugin;
 import net.kyori.adventure.text.Component;

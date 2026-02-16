@@ -1,9 +1,9 @@
 package io.github.aimony;
 
-import io.github.aimony.commands.SoulGiveCommand;
-import io.github.aimony.listeners.KillListener;
-import io.github.aimony.listeners.TripleSlashCommandListener;
-import io.github.aimony.utils.SoulSwordUtil;
+import io.github.aimony.boom.BoomCommand;
+import io.github.aimony.soulsword.KillListener;
+import io.github.aimony.soulsword.SoulGiveCommand;
+import io.github.aimony.soulsword.SoulSwordUtil;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**

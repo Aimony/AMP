@@ -1,4 +1,4 @@
-package io.github.aimony;
+package io.github.aimony.boom;
 
 import org.bukkit.Location;
 import org.bukkit.Particle;

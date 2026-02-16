@@ -1,4 +1,4 @@
-package io.github.aimony;
+package io.github.aimony.boom;
 
 import org.bukkit.GameMode;
 import org.bukkit.command.Command;
