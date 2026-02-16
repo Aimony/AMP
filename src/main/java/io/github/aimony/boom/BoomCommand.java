@@ -14,10 +14,11 @@ import org.bukkit.inventory.ItemStack;
  * 处理玩家的自爆命令请求
  *
  * 用法:
- *   /boom         - 立即自爆（不破坏方块）
- *   /boom block   - 立即自爆（破坏方块）
- *   /boom timer N - 定时炸弹模式（N 秒后爆炸）
- *   /boom give    - 获取远程引爆器
+ *   /boom              - 立即自爆（不破坏方块）
+ *   /boom block        - 立即自爆（破坏方块）
+ *   /boom block <数量> - 立即自爆并向周围丢出指定数量已点燃的TNT
+ *   /boom timer N      - 定时炸弹模式（N 秒后爆炸）
+ *   /boom give         - 获取远程引爆器
  *
  * @author Aimony
  * @since 2026-02-16
@@ -45,8 +46,7 @@ public class BoomCommand implements CommandExecutor {
 
         switch (subCommand) {
             case "block":
-                requireSurvival(player);
-                ExplosionHandler.explode(player, true);
+                handleBlock(player, args);
                 break;
 
             case "timer":
@@ -63,6 +63,29 @@ public class BoomCommand implements CommandExecutor {
         }
 
         return true;
+    }
+
+    /**
+     * 处理 block 子命令，可选附带 TNT 数量
+     */
+    private void handleBlock(Player player, String[] args) {
+        requireSurvival(player);
+
+        int tntCount = 0;
+        if (args.length >= 2) {
+            try {
+                tntCount = Integer.parseInt(args[1]);
+            } catch (NumberFormatException e) {
+                player.sendMessage(Component.text("§c无效的TNT数量: " + args[1]));
+                return;
+            }
+            if (tntCount < 1 || tntCount > 50) {
+                player.sendMessage(Component.text("§cTNT数量必须在 1 到 50 之间！"));
+                return;
+            }
+        }
+
+        ExplosionHandler.explode(player, true, tntCount);
     }
 
     /**
@@ -125,7 +148,7 @@ public class BoomCommand implements CommandExecutor {
         player.sendMessage(Component.text("§6=== Boom 命令用法 ===")
                 .color(NamedTextColor.GOLD));
         player.sendMessage(Component.text("§e/boom §7- 立即自爆"));
-        player.sendMessage(Component.text("§e/boom block §7- 自爆并破坏方块"));
+        player.sendMessage(Component.text("§e/boom block [数量] §7- 自爆并破坏方块，可附带TNT弹幕"));
         player.sendMessage(Component.text("§e/boom timer <秒数> §7- 变成定时炸弹"));
         player.sendMessage(Component.text("§e/boom give §7- 获取远程引爆器"));
     }

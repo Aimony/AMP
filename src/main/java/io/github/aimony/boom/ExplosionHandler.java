@@ -6,6 +6,10 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.TNTPrimed;
+import org.bukkit.util.Vector;
+
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * 爆炸逻辑处理器
@@ -27,6 +31,17 @@ public class ExplosionHandler {
      * @param destroyBlocks 是否破坏方块
      */
     public static void explode(Player player, boolean destroyBlocks) {
+        explode(player, destroyBlocks, 0);
+    }
+
+    /**
+     * 执行以玩家为中心的爆炸（可附带 TNT 弹幕）
+     *
+     * @param player        触发爆炸的玩家
+     * @param destroyBlocks 是否破坏方块
+     * @param tntCount      向周围丢出的已点燃 TNT 数量（0 = 不丢出）
+     */
+    public static void explode(Player player, boolean destroyBlocks, int tntCount) {
         Location location = player.getLocation();
         World world = player.getWorld();
 
@@ -41,10 +56,11 @@ public class ExplosionHandler {
             world.createExplosion(location, 4.0f, false, true);
             
             // 广播不同的消息
+            String tntMsg = tntCount > 0 ? " 并丢出了 " + tntCount + " 个TNT！" : "";
             world.getPlayers().forEach(p -> {
                 double distance = p.getLocation().distance(location);
                 if (distance <= EXPLOSION_RADIUS) {
-                    p.sendMessage("§c💥 " + player.getName() + " §c引爆了自己并炸毁了周围的方块！");
+                    p.sendMessage("§c💥 " + player.getName() + " §c引爆了自己并炸毁了周围的方块！" + tntMsg);
                 }
             });
         } else {
@@ -80,6 +96,11 @@ public class ExplosionHandler {
                     }
                 }
             }
+        }
+
+        // 丢出已点燃的 TNT
+        if (tntCount > 0) {
+            launchTNT(location, world, tntCount);
         }
     }
 
@@ -142,5 +163,43 @@ public class ExplosionHandler {
         // 线性插值：距离0时最大伤害，距离EXPLOSION_RADIUS时最小伤害
         double ratio = 1.0 - (distance / EXPLOSION_RADIUS);
         return MIN_DAMAGE + (MAX_DAMAGE - MIN_DAMAGE) * ratio;
+    }
+
+    /**
+     * 向周围随机方向丢出已点燃的 TNT
+     *
+     * @param center   爆炸中心位置
+     * @param world    所在世界
+     * @param count    TNT 数量
+     */
+    private static void launchTNT(Location center, World world, int count) {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+
+        // 生成点略高于爆炸中心，让 TNT 有飞出的视觉效果
+        Location spawnLoc = center.clone().add(0, 1.5, 0);
+
+        for (int i = 0; i < count; i++) {
+            TNTPrimed tnt = world.spawn(spawnLoc, TNTPrimed.class);
+
+            // 随机水平角度（0 ~ 2π）
+            double angle = random.nextDouble() * 2 * Math.PI;
+            // 随机水平速度强度
+            double horizontalSpeed = 0.5 + random.nextDouble() * 1.5;
+            // 随机向上速度
+            double verticalSpeed = 0.3 + random.nextDouble() * 0.8;
+
+            Vector velocity = new Vector(
+                    Math.cos(angle) * horizontalSpeed,
+                    verticalSpeed,
+                    Math.sin(angle) * horizontalSpeed
+            );
+            tnt.setVelocity(velocity);
+
+            // 随机引信时间：40~80 ticks（2~4秒），制造错落有致的爆炸效果
+            tnt.setFuseTicks(40 + random.nextInt(41));
+        }
+
+        // 播放发射音效
+        world.playSound(center, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 2.0f, 0.8f);
     }
 }
