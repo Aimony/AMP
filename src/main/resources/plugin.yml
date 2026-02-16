@@ -1,0 +1,20 @@
+name: BoomPlugin
+version: @version@
+main: io.github.aimony.BoomPlugin
+api-version: "1.20"
+author: Aimony
+description: 允许玩家在生存模式下自爆
+
+commands:
+  boom:
+    description: 触发自爆，对周围10格内的玩家造成伤害
+    usage: |
+      /boom - 自爆但不破坏方块
+      /boom block - 自爆并破坏周围方块
+    permission: boom.use
+    permission-message: 你没有权限使用此命令
+
+permissions:
+  boom.use:
+    description: 允许使用 /boom 命令
+    default: true

@@ -1,0 +1,102 @@
+package io.github.aimony;
+
+import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+
+/**
+ * 爆炸逻辑处理器
+ * 处理以玩家为中心的爆炸效果和伤害计算
+ *
+ * @author Aimony
+ * @since 2026-02-16
+ */
+public class ExplosionHandler {
+
+    private static final double EXPLOSION_RADIUS = 10.0;
+    private static final double MAX_DAMAGE = 15.0;
+    private static final double MIN_DAMAGE = 5.0;
+
+    /**
+     * 执行以玩家为中心的爆炸
+     *
+     * @param player 触发爆炸的玩家
+     * @param destroyBlocks 是否破坏方块
+     */
+    public static void explode(Player player, boolean destroyBlocks) {
+        Location location = player.getLocation();
+        World world = player.getWorld();
+
+        // 播放爆炸音效和粒子效果
+        world.playSound(location, Sound.ENTITY_GENERIC_EXPLODE, 4.0f, 1.0f);
+        world.spawnParticle(Particle.EXPLOSION_HUGE, location, 3, 0.5, 0.5, 0.5, 0);
+        world.spawnParticle(Particle.FLAME, location, 50, 2, 2, 2, 0.1);
+
+        // 如果需要破坏方块，使用 createExplosion 方法
+        if (destroyBlocks) {
+            // 创建类似TNT的爆炸效果（power 4.0 类似TNT）
+            world.createExplosion(location, 4.0f, false, true);
+            
+            // 广播不同的消息
+            world.getPlayers().forEach(p -> {
+                double distance = p.getLocation().distance(location);
+                if (distance <= EXPLOSION_RADIUS) {
+                    p.sendMessage("§c💥 " + player.getName() + " §c引爆了自己并炸毁了周围的方块！");
+                }
+            });
+        } else {
+            // 不破坏方块的爆炸
+            world.getPlayers().forEach(p -> {
+                double distance = p.getLocation().distance(location);
+                if (distance <= EXPLOSION_RADIUS) {
+                    p.sendMessage("§e⚠ " + player.getName() + " §e引爆了自己！");
+                }
+            });
+        }
+
+        // 对范围内的所有玩家造成伤害
+        for (Entity entity : world.getNearbyEntities(location, EXPLOSION_RADIUS, EXPLOSION_RADIUS, EXPLOSION_RADIUS)) {
+            if (entity instanceof Player) {
+                Player target = (Player) entity;
+                
+                // 计算距离
+                double distance = target.getLocation().distance(location);
+                
+                if (distance <= EXPLOSION_RADIUS) {
+                    if (target.equals(player)) {
+                        // 触发者直接死亡
+                        target.setHealth(0.0);
+                    } else {
+                        // 其他玩家根据距离受到不同程度的伤害
+                        double damage = calculateDamage(distance);
+                        double newHealth = Math.max(0, target.getHealth() - damage);
+                        target.setHealth(newHealth);
+                        
+                        // 发送受伤提示
+                        target.sendMessage(String.format("§c你受到了 %.1f 点爆炸伤害！", damage));
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * 根据距离计算伤害值
+     * 距离越近伤害越高，呈线性递减
+     *
+     * @param distance 与爆炸中心的距离
+     * @return 伤害值
+     */
+    private static double calculateDamage(double distance) {
+        if (distance >= EXPLOSION_RADIUS) {
+            return 0.0;
+        }
+        
+        // 线性插值：距离0时最大伤害，距离EXPLOSION_RADIUS时最小伤害
+        double ratio = 1.0 - (distance / EXPLOSION_RADIUS);
+        return MIN_DAMAGE + (MAX_DAMAGE - MIN_DAMAGE) * ratio;
+    }
+}
