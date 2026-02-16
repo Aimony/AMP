@@ -9,13 +9,13 @@ commands:
   boom:
     description: 触发自爆，对周围10格内的玩家造成伤害
     usage: |
-      /boom - 自爆但不破坏方块
-      /boom block - 自爆并破坏周围方块
+      /boom 或 ///boom - 自爆但不破坏方块
+      /boom block 或 ///boom block - 自爆并破坏周围方块
     permission: aplugin.boom
     permission-message: 你没有权限使用此命令
   st:
     description: SoulTracker 主命令
-    usage: /st give
+    usage: /st give 或 ///st give
     aliases: [soultracker]
     permission: aplugin.soultracker
     permission-message: 你没有权限使用此命令

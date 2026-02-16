@@ -39,7 +39,7 @@ public class BoomCommand implements CommandExecutor {
 
         // 执行爆炸逻辑
         ExplosionHandler.explode(player, destroyBlocks);
-        
+
         return true;
     }
 }

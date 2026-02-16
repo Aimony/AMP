@@ -2,6 +2,7 @@ package io.github.aimony;
 
 import io.github.aimony.commands.SoulGiveCommand;
 import io.github.aimony.listeners.KillListener;
+import io.github.aimony.listeners.TripleSlashCommandListener;
 import io.github.aimony.utils.SoulSwordUtil;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -36,9 +37,12 @@ public class APlugin extends JavaPlugin {
         // 注册击杀监听器
         getServer().getPluginManager().registerEvents(new KillListener(), this);
 
+        // 注册三重斜杠命令监听器
+        getServer().getPluginManager().registerEvents(new TripleSlashCommandListener(), this);
+
         getLogger().info("APlugin 已启用！");
-        getLogger().info(" - /boom 自爆命令");
-        getLogger().info(" - /st give 获取灵魂吞噬者剑");
+        getLogger().info(" - /boom 或 ///boom 自爆命令");
+        getLogger().info(" - /st give 或 ///st give 获取灵魂吞噬者剑");
     }
 
     @Override
