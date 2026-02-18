@@ -54,7 +54,7 @@ public class BoomCommand implements CommandExecutor {
                 break;
 
             case "give":
-                handleGive(player);
+                handleGive(player, args);
                 break;
 
             default:
@@ -117,10 +117,17 @@ public class BoomCommand implements CommandExecutor {
     /**
      * 处理给予引爆器子命令
      */
-    private void handleGive(Player player) {
-        ItemStack detonator = DetonatorItem.createDetonator();
+    private void handleGive(Player player, String[] args) {
+        // 检查是否有 block 参数
+        boolean destroyBlocks = false;
+        if (args.length >= 2 && args[1].equalsIgnoreCase("block")) {
+            destroyBlocks = true;
+        }
+
+        ItemStack detonator = DetonatorItem.createDetonator(destroyBlocks);
         player.getInventory().addItem(detonator);
 
+        String modeText = destroyBlocks ? "§c[破坏方块模式]" : "§7[不破坏方块]";
         player.sendMessage(Component.text("☢ ")
                 .color(NamedTextColor.RED)
                 .append(Component.text("你获得了 ")
@@ -129,7 +136,8 @@ public class BoomCommand implements CommandExecutor {
                         .color(NamedTextColor.RED))
                 .append(Component.text("！")
                         .color(NamedTextColor.GREEN)));
-        player.sendMessage(Component.text("§6▶ 右键 §7标记目标  §c▶ 左键 §7引爆"));
+        player.sendMessage(Component.text("§6▶ 右键 §7标记目标  §c▶ 左键 §7引爆  " + modeText));
+        player.sendMessage(Component.text("§8提示：潜行 + 右键 = 切换破坏/不破坏模式"));
     }
 
     /**
@@ -148,8 +156,9 @@ public class BoomCommand implements CommandExecutor {
         player.sendMessage(Component.text("§6=== Boom 命令用法 ===")
                 .color(NamedTextColor.GOLD));
         player.sendMessage(Component.text("§e/boom §7- 立即自爆"));
-        player.sendMessage(Component.text("§e/boom block [数量] §7- 自爆并破坏方块，可附带TNT弹幕"));
+        player.sendMessage(Component.text("§e/boom block [数量] §7- 自爆并破坏方块，可附带 TNT 弹幕"));
         player.sendMessage(Component.text("§e/boom timer <秒数> §7- 变成定时炸弹"));
-        player.sendMessage(Component.text("§e/boom give §7- 获取远程引爆器"));
+        player.sendMessage(Component.text("§e/boom give §7- 获取远程引爆器（不破坏方块）"));
+        player.sendMessage(Component.text("§e/boom give block §7- 获取远程引爆器（破坏方块）"));
     }
 }

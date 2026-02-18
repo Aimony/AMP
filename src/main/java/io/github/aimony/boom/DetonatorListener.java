@@ -17,6 +17,7 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -44,12 +45,14 @@ public class DetonatorListener implements Listener {
         final Location location;
         final String targetName; // 方块名或玩家名
         final UUID targetPlayerUuid; // 如果标记的是玩家，则存储其 UUID
+        final boolean destroyBlocks; // 是否破坏方块
         ArmorStand marker; // 标记点全息文字
 
-        MarkedTarget(Location location, String targetName, UUID targetPlayerUuid) {
+        MarkedTarget(Location location, String targetName, UUID targetPlayerUuid, boolean destroyBlocks) {
             this.location = location;
             this.targetName = targetName;
             this.targetPlayerUuid = targetPlayerUuid;
+            this.destroyBlocks = destroyBlocks;
         }
     }
 
@@ -75,8 +78,12 @@ public class DetonatorListener implements Listener {
             event.setCancelled(true);
             Block block = event.getClickedBlock();
             if (block != null) {
+                // 检查引爆器类型和潜行动作
+                ItemStack item = player.getInventory().getItemInMainHand();
+                boolean itemDestroyBlocks = DetonatorItem.shouldDestroyBlocks(item);
+                boolean destroyBlocks = player.isSneaking() ? !itemDestroyBlocks : itemDestroyBlocks;
                 markTarget(player, block.getLocation().add(0.5, 0.5, 0.5),
-                        block.getType().name(), null);
+                        block.getType().name(), null, destroyBlocks);
             }
         }
         // 右键空气 —— 标记视线前方（raycast）
@@ -85,8 +92,12 @@ public class DetonatorListener implements Listener {
             // 尝试通过射线追踪找到方块
             Block targetBlock = player.getTargetBlockExact(100);
             if (targetBlock != null) {
+                // 检查引爆器类型和潜行动作
+                ItemStack item = player.getInventory().getItemInMainHand();
+                boolean itemDestroyBlocks = DetonatorItem.shouldDestroyBlocks(item);
+                boolean destroyBlocks = player.isSneaking() ? !itemDestroyBlocks : itemDestroyBlocks;
                 markTarget(player, targetBlock.getLocation().add(0.5, 0.5, 0.5),
-                        targetBlock.getType().name(), null);
+                        targetBlock.getType().name(), null, destroyBlocks);
             } else {
                 player.sendMessage(Component.text("§c未找到目标！请看向一个方块或玩家。"));
             }
@@ -120,22 +131,30 @@ public class DetonatorListener implements Listener {
         Entity target = event.getRightClicked();
         if (target instanceof Player) {
             Player targetPlayer = (Player) target;
+            // 检查引爆器类型和潜行动作
+            ItemStack item = player.getInventory().getItemInMainHand();
+            boolean itemDestroyBlocks = DetonatorItem.shouldDestroyBlocks(item);
+            boolean destroyBlocks = player.isSneaking() ? !itemDestroyBlocks : itemDestroyBlocks;
             markTarget(player, targetPlayer.getLocation(),
-                    targetPlayer.getName(), targetPlayer.getUniqueId());
+                    targetPlayer.getName(), targetPlayer.getUniqueId(), destroyBlocks);
         } else {
             // 非玩家实体也允许标记
-            markTarget(player, target.getLocation(), target.getName(), null);
+            ItemStack item = player.getInventory().getItemInMainHand();
+            boolean itemDestroyBlocks = DetonatorItem.shouldDestroyBlocks(item);
+            boolean destroyBlocks = player.isSneaking() ? !itemDestroyBlocks : itemDestroyBlocks;
+            markTarget(player, target.getLocation(), target.getName(), null, destroyBlocks);
         }
     }
 
     /**
      * 标记目标
+     * @param destroyBlocks 是否破坏方块
      */
-    private void markTarget(Player player, Location location, String targetName, UUID targetPlayerUuid) {
+    private void markTarget(Player player, Location location, String targetName, UUID targetPlayerUuid, boolean destroyBlocks) {
         // 清除旧标记
         clearMarker(player.getUniqueId());
 
-        MarkedTarget target = new MarkedTarget(location.clone(), targetName, targetPlayerUuid);
+        MarkedTarget target = new MarkedTarget(location.clone(), targetName, targetPlayerUuid, destroyBlocks);
 
         // 生成标记全息文字
         Location hologramLoc = location.clone().add(0, 2.0, 0);
@@ -162,14 +181,15 @@ public class DetonatorListener implements Listener {
 
         // 发送反馈
         String displayName = targetPlayerUuid != null ? "玩家 " + targetName : "方块 " + targetName;
+        String modeText = destroyBlocks ? "§c[破坏方块模式]" : "§7[不破坏方块]";
         player.sendMessage(Component.text("☢ ")
                 .color(NamedTextColor.RED)
-                .append(Component.text("已标记目标: ")
+                .append(Component.text("已标记目标：")
                         .color(NamedTextColor.GOLD))
                 .append(Component.text(displayName)
                         .color(NamedTextColor.YELLOW)
                         .decoration(TextDecoration.BOLD, true))
-                .append(Component.text(" — 左键引爆！")
+                .append(Component.text(" " + modeText + " §e— 左键引爆！")
                         .color(NamedTextColor.RED)));
     }
 
@@ -203,8 +223,9 @@ public class DetonatorListener implements Listener {
         // 清除标记
         clearMarker(player.getUniqueId());
 
-        // 执行爆炸
-        ExplosionHandler.explodeAt(explosionLoc, player, false);
+        // 执行爆炸（根据标记类型决定是否破坏方块）
+        boolean destroyBlocks = target.destroyBlocks;
+        ExplosionHandler.explodeAt(explosionLoc, player, destroyBlocks);
 
         // 额外效果
         explosionLoc.getWorld().spawnParticle(Particle.EXPLOSION_HUGE, explosionLoc, 3, 0.5, 0.5, 0.5, 0);

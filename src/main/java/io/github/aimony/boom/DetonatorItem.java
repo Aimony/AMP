@@ -25,12 +25,14 @@ import java.util.List;
 public class DetonatorItem {
 
     private static NamespacedKey detonatorKey;
+    private static NamespacedKey destroyBlocksKey;
 
     /**
      * 初始化 NamespacedKey
      */
     public static void init(APlugin plugin) {
         detonatorKey = new NamespacedKey(plugin, "detonator");
+        destroyBlocksKey = new NamespacedKey(plugin, "destroy_blocks");
     }
 
     /**
@@ -41,15 +43,24 @@ public class DetonatorItem {
     }
 
     /**
-     * 创建引爆器物品
-     * 使用末影之眼作为基础物品
+     * 获取是否破坏方块的 NamespacedKey
      */
-    public static ItemStack createDetonator() {
+    public static NamespacedKey getDestroyBlocksKey() {
+        return destroyBlocksKey;
+    }
+
+    /**
+     * 创建引爆器物品
+     * @param destroyBlocks 是否破坏方块
+     */
+    public static ItemStack createDetonator(boolean destroyBlocks) {
         ItemStack item = new ItemStack(Material.BLAZE_ROD);
         ItemMeta meta = item.getItemMeta();
 
         // 设置名称
-        meta.displayName(Component.text("☢ 远程引爆器")
+        String modePrefix = destroyBlocks ? "§c" : "§7";
+        String modeSuffix = destroyBlocks ? " [破坏]" : "";
+        meta.displayName(Component.text(modePrefix + "☢ 远程引爆器" + modeSuffix)
                 .color(NamedTextColor.RED)
                 .decoration(TextDecoration.ITALIC, false)
                 .decoration(TextDecoration.BOLD, true));
@@ -63,6 +74,13 @@ public class DetonatorItem {
                 detonatorKey,
                 PersistentDataType.BYTE,
                 (byte) 1
+        );
+
+        // 存储是否破坏方块的标志
+        meta.getPersistentDataContainer().set(
+                destroyBlocksKey,
+                PersistentDataType.BOOLEAN,
+                destroyBlocks
         );
 
         // 设置 Lore 说明
@@ -99,5 +117,21 @@ public class DetonatorItem {
                 detonatorKey,
                 PersistentDataType.BYTE
         );
+    }
+
+    /**
+     * 检查引爆器是否应该破坏方块
+     */
+    public static boolean shouldDestroyBlocks(ItemStack item) {
+        if (!isDetonator(item)) {
+            return false;
+        }
+
+        ItemMeta meta = item.getItemMeta();
+        Boolean destroyBlocks = meta.getPersistentDataContainer().get(
+                destroyBlocksKey,
+                PersistentDataType.BOOLEAN
+        );
+        return destroyBlocks != null && destroyBlocks;
     }
 }
