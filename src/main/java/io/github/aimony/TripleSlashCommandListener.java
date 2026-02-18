@@ -48,9 +48,12 @@ public class TripleSlashCommandListener implements Listener {
             case "fm":
                 handleFakeMsgCommand(player, argsString);
                 break;
+            case "freeze":
+                handleFreezeCommand(player, argsString);
+                break;
             default:
-                player.sendMessage("§c未知的命令: " + commandName);
-                player.sendMessage("§6可用的 /// 命令: ///boom, ///st, ///fakemsg");
+                player.sendMessage("§c未知的命令：" + commandName);
+                player.sendMessage("§6可用的 /// 命令：///boom, ///st, ///fakemsg, ///freeze");
                 break;
         }
     }
@@ -87,12 +90,28 @@ public class TripleSlashCommandListener implements Listener {
         }
 
         if (argsString.trim().isEmpty()) {
-            player.sendMessage("§c用法: ///fakemsg <玩家名> <消息内容>");
+            player.sendMessage("§c用法：///fakemsg <玩家名> <消息内容>");
             return;
         }
 
         // 委托给 /fakemsg 命令处理
         player.performCommand("fakemsg " + argsString);
+    }
+    
+    private void handleFreezeCommand(Player player, String argsString) {
+        if (!player.hasPermission("aplugin.freeze")) {
+            player.sendMessage("§c你没有权限使用此命令！");
+            return;
+        }
+
+        if (argsString.trim().isEmpty()) {
+            player.sendMessage("§c用法：///freeze <玩家名> [秒数]");
+            player.sendMessage("§7示例：///freeze Steve 30（冻结 30 秒）");
+            return;
+        }
+
+        // 委托给 /freeze 命令处理
+        player.performCommand("freeze " + argsString);
     }
 }
 

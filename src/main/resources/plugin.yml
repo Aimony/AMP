@@ -27,6 +27,13 @@ commands:
     aliases: [fm]
     permission: aplugin.fakemsg
     permission-message: 你没有权限使用此命令
+  freeze:
+    description: 冻结/解冻玩家（禁止移动），支持定时解冻
+    usage: |
+      /freeze <玩家名> 或 ///freeze <玩家名> - 永久冻结
+      /freeze <玩家名> <秒数> 或 ///freeze <玩家名> <秒数> - 定时冻结
+    permission: aplugin.freeze
+    permission-message: 你没有权限使用此命令
 
 permissions:
   aplugin.boom:
@@ -37,4 +44,7 @@ permissions:
     default: true
   aplugin.fakemsg:
     description: 允许使用 /fakemsg 命令
+    default: op
+  aplugin.freeze:
+    description: 允许使用 /freeze 命令
     default: op

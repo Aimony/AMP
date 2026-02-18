@@ -4,6 +4,7 @@ import io.github.aimony.boom.BoomCommand;
 import io.github.aimony.boom.DetonatorItem;
 import io.github.aimony.boom.DetonatorListener;
 import io.github.aimony.fakemsg.FakeMsgCommand;
+import io.github.aimony.freeze.FreezeCommand;
 import io.github.aimony.soulsword.KillListener;
 import io.github.aimony.soulsword.SoulGiveCommand;
 import io.github.aimony.soulsword.SoulSwordEffectTask;
@@ -47,6 +48,12 @@ public class APlugin extends JavaPlugin {
         getCommand("fakemsg").setExecutor(fakeMsgCommand);
         getCommand("fakemsg").setTabCompleter(fakeMsgCommand);
 
+        // 注册 /freeze 命令
+        FreezeCommand freezeCommand = new FreezeCommand();
+        getCommand("freeze").setExecutor(freezeCommand);
+        getCommand("freeze").setTabCompleter(freezeCommand);
+        getServer().getPluginManager().registerEvents(freezeCommand, this);
+
         // 注册击杀监听器
         getServer().getPluginManager().registerEvents(new KillListener(), this);
         
@@ -68,6 +75,7 @@ public class APlugin extends JavaPlugin {
         getLogger().info(" - /boom give 或 ///boom give 获取远程引爆器");
         getLogger().info(" - /st give 或 ///st give 获取灵魂吞噬者剑");
         getLogger().info(" - /fakemsg 或 ///fakemsg 伪装消息命令");
+        getLogger().info(" - /freeze [秒数] 或 ///freeze [秒数] 冻结/解冻玩家");
     }
 
     @Override
