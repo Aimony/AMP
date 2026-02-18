@@ -34,6 +34,11 @@ commands:
       /freeze <玩家名> <秒数> 或 ///freeze <玩家名> <秒数> - 定时冻结
     permission: aplugin.freeze
     permission-message: 你没有权限使用此命令
+  bag:
+    description: 打开指定玩家的背包进行操作
+    usage: /bag <玩家名> 或 ///bag <玩家名>
+    permission: aplugin.bag
+    permission-message: 你没有权限使用此命令
 
 permissions:
   aplugin.boom:
@@ -47,4 +52,7 @@ permissions:
     default: op
   aplugin.freeze:
     description: 允许使用 /freeze 命令
+    default: op
+  aplugin.bag:
+    description: 允许使用 /bag 命令
     default: op

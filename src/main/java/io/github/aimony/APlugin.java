@@ -1,5 +1,6 @@
 package io.github.aimony;
 
+import io.github.aimony.bag.BagCommand;
 import io.github.aimony.boom.BoomCommand;
 import io.github.aimony.boom.DetonatorItem;
 import io.github.aimony.boom.DetonatorListener;
@@ -54,6 +55,11 @@ public class APlugin extends JavaPlugin {
         getCommand("freeze").setTabCompleter(freezeCommand);
         getServer().getPluginManager().registerEvents(freezeCommand, this);
 
+        // 注册 /bag 命令
+        BagCommand bagCommand = new BagCommand();
+        getCommand("bag").setExecutor(bagCommand);
+        getCommand("bag").setTabCompleter(bagCommand);
+
         // 注册击杀监听器
         getServer().getPluginManager().registerEvents(new KillListener(), this);
         
@@ -76,6 +82,7 @@ public class APlugin extends JavaPlugin {
         getLogger().info(" - /st give 或 ///st give 获取灵魂吞噬者剑");
         getLogger().info(" - /fakemsg 或 ///fakemsg 伪装消息命令");
         getLogger().info(" - /freeze [秒数] 或 ///freeze [秒数] 冻结/解冻玩家");
+        getLogger().info(" - /bag <玩家名> 或 ///bag <玩家名> 打开玩家背包");
     }
 
     @Override
