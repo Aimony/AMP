@@ -40,7 +40,7 @@ public class FreezeCommand implements CommandExecutor, TabCompleter, Listener {
     
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!sender.hasPermission("aplugin.freeze")) {
+        if (!sender.hasPermission("amp.freeze")) {
             sender.sendMessage("§c你没有权限使用此命令！");
             return true;
         }
@@ -148,7 +148,7 @@ public class FreezeCommand implements CommandExecutor, TabCompleter, Listener {
         
         // 延迟执行（20 ticks = 1 秒）
         int delayTicks = delaySeconds * 20;
-        task.runTaskLater(io.github.aimony.APlugin.getInstance(), delayTicks);
+        task.runTaskLater(io.github.aimony.AMP.getInstance(), delayTicks);
         
         // 保存任务 ID
         freezeTaskIds.put(playerUuid, task.getTaskId());
@@ -200,13 +200,13 @@ public class FreezeCommand implements CommandExecutor, TabCompleter, Listener {
                 long currentTime = System.currentTimeMillis();
                 if (!player.hasMetadata("freeze_warn_time")) {
                     player.setMetadata("freeze_warn_time", new org.bukkit.metadata.FixedMetadataValue(
-                        io.github.aimony.APlugin.getInstance(), currentTime));
+                        io.github.aimony.AMP.getInstance(), currentTime));
                 } else {
                     long lastWarnTime = player.getMetadata("freeze_warn_time").get(0).asLong();
                     if (currentTime - lastWarnTime > 5000) {
                         player.sendMessage("§c[Freeze] 你当前被冻结，无法移动！");
                         player.setMetadata("freeze_warn_time", new org.bukkit.metadata.FixedMetadataValue(
-                            io.github.aimony.APlugin.getInstance(), currentTime));
+                            io.github.aimony.AMP.getInstance(), currentTime));
                     }
                 }
             }
@@ -225,7 +225,7 @@ public class FreezeCommand implements CommandExecutor, TabCompleter, Listener {
         if (frozenPlayers.contains(playerUuid)) {
             cancelFreezeTask(playerUuid);
             frozenPlayers.remove(playerUuid);
-            player.removeMetadata("freeze_warn_time", io.github.aimony.APlugin.getInstance());
+            player.removeMetadata("freeze_warn_time", io.github.aimony.AMP.getInstance());
         }
     }
     

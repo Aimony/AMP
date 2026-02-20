@@ -1,10 +1,10 @@
-# APlugin Agent Guide
+# AMP Agent Guide
 
-This document is designed to help AI agents adapt to the `APlugin` codebase efficiently.
+This document is designed to help AI agents adapt to the `AMP` codebase efficiently.
 
 ## 1. Project Overview
 
-**Name**: APlugin
+**Name**: AMP
 **Type**: Minecraft Server Plugin (Paper/Spigot)
 **Target Version**: Minecraft 1.20.4
 **Description**: A collection of utility and fun mechanics including self-destruction, kill-tracking weapons, and message spoofing.
@@ -22,11 +22,11 @@ This document is designed to help AI agents adapt to the `APlugin` codebase effi
 The project follows the standard Gradle/Maven directory layout:
 
 ```
-d:\Code_Project\Personal\APlugin\
+d:\Code_Project\Personal\AMP\
 ├── src\
 │   └── main\
 │       ├── java\io\github\aimony\
-│       │   ├── APlugin.java           // Main entry point (extends JavaPlugin)
+│       │   ├── AMP.java           // Main entry point (extends JavaPlugin)
 │       │   ├── TripleSlashCommandListener.java // /// 命令拦截器
 │       │   ├── boom\                   // Module: 爆炸功能
 │       │   │   ├── BoomCommand.java
@@ -54,7 +54,7 @@ d:\Code_Project\Personal\APlugin\
   - `/boom block`: 立即自爆，破坏方块。
   - `/boom timer <秒数>`: 定时炸弹模式，玩家头上出现倒计时，归零时爆炸。
   - `/boom give`: 获取远程引爆器物品，右键标记目标，左键引爆。
-- **Permissions**: `aplugin.boom`
+- **Permissions**: `amp.boom`
 - **Key Files**:
   - `BoomCommand.java` — 命令分发器
   - `ExplosionHandler.java` — 爆炸逻辑（原地自爆 + 远程引爆）
@@ -67,7 +67,7 @@ d:\Code_Project\Personal\APlugin\
 - **Package**: `io.github.aimony.soulsword`
 - **Function**: Provides a custom sword ("Soul Eater") that tracks kill counts.
 - **Command**: `/st give` (gives the sword to the player).
-- **Permissions**: `aplugin.soultracker`
+- **Permissions**: `amp.soultracker`
 - **Key Files**: Likely involves `SoulSwordUtil` (mentioned in open files).
 
 ### C. Fake Message Module (`/fakemsg`)
@@ -75,7 +75,7 @@ d:\Code_Project\Personal\APlugin\
 - **Package**: `io.github.aimony.fakemsg`
 - **Function**: Allows sending chat messages appearing to be from another user.
 - **Command**: `/fakemsg <player> <message>`
-- **Permissions**: `aplugin.fakemsg`
+- **Permissions**: `amp.fakemsg`
 
 ### D. Triple Slash Commands (`///`)
 

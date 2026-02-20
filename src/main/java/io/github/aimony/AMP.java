@@ -14,17 +14,17 @@ import io.github.aimony.soulsword.SoulSwordUtil;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * APlugin 主类
+ * AMP 主类
  * 整合多个功能模块的 Bukkit 插件
  *
  * @author Aimony
  * @since 2026-02-16
  */
-public class APlugin extends JavaPlugin {
+public class AMP extends JavaPlugin {
 
-    private static APlugin instance;
+    private static AMP instance;
 
-    public static APlugin getInstance() {
+    public static AMP getInstance() {
         return instance;
     }
 
@@ -75,7 +75,7 @@ public class APlugin extends JavaPlugin {
         // 注册引爆器交互监听器
         getServer().getPluginManager().registerEvents(new DetonatorListener(), this);
 
-        getLogger().info("APlugin 已启用！");
+        getLogger().info("AMP 已启用！");
         getLogger().info(" - /boom 或 ///boom 自爆命令");
         getLogger().info(" - /boom timer <秒数> 或 ///boom timer <秒数> 定时炸弹");
         getLogger().info(" - /boom give 或 ///boom give 获取远程引爆器");
@@ -87,7 +87,7 @@ public class APlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        getLogger().info("APlugin 已禁用。");
+        getLogger().info("AMP 已禁用。");
     }
 }
 

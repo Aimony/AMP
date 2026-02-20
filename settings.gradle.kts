@@ -1,1 +1,1 @@
-rootProject.name = "APlugin"
+rootProject.name = "AMP"

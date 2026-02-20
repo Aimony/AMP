@@ -1,6 +1,6 @@
 package io.github.aimony.soulsword;
 
-import io.github.aimony.APlugin;
+import io.github.aimony.AMP;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -27,7 +27,7 @@ public class SoulSwordUtil {
     /**
      * 初始化 NamespacedKey
      */
-    public static void init(APlugin plugin) {
+    public static void init(AMP plugin) {
         killCountKey = new NamespacedKey(plugin, "kill_count");
     }
 

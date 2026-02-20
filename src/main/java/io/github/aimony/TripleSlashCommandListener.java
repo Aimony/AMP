@@ -59,7 +59,7 @@ public class TripleSlashCommandListener implements Listener {
     }
 
     private void handleBoomCommand(Player player, String argsString) {
-        if (!player.hasPermission("aplugin.boom")) {
+        if (!player.hasPermission("amp.boom")) {
             player.sendMessage("§c你没有权限使用此命令！");
             return;
         }
@@ -70,7 +70,7 @@ public class TripleSlashCommandListener implements Listener {
     }
 
     private void handleSoulTrackerCommand(Player player, String argsString) {
-        if (!player.hasPermission("aplugin.soultracker")) {
+        if (!player.hasPermission("amp.soultracker")) {
             player.sendMessage("§c你没有权限使用此命令！");
             return;
         }
@@ -84,7 +84,7 @@ public class TripleSlashCommandListener implements Listener {
     }
 
     private void handleFakeMsgCommand(Player player, String argsString) {
-        if (!player.hasPermission("aplugin.fakemsg")) {
+        if (!player.hasPermission("amp.fakemsg")) {
             player.sendMessage("§c你没有权限使用此命令！");
             return;
         }
@@ -99,7 +99,7 @@ public class TripleSlashCommandListener implements Listener {
     }
     
     private void handleFreezeCommand(Player player, String argsString) {
-        if (!player.hasPermission("aplugin.freeze")) {
+        if (!player.hasPermission("amp.freeze")) {
             player.sendMessage("§c你没有权限使用此命令！");
             return;
         }

@@ -1,6 +1,6 @@
-# APlugin - Minecraft Bukkit 插件
+# AMP - Minecraft Bukkit 插件
 
-APlugin 是一个多功能的 Minecraft Bukkit/Spigot 服务器插件，集合了多种实用功能，包括自爆命令和灵魂剑系统。
+AMP 是一个多功能的 Minecraft Bukkit/Spigot 服务器插件，集合了多种实用功能，包括自爆命令和灵魂剑系统。
 
 ## 功能特点
 
@@ -9,18 +9,18 @@ APlugin 是一个多功能的 Minecraft Bukkit/Spigot 服务器插件，集合�
 - `/boom block` - 在玩家位置触发爆炸，对周围10格内的玩家造成伤害，并破坏周围方块
 - 支持 `///boom` 和 `///boom block` 格式触发
 - 仅限生存模式玩家使用
-- 需要 `aplug.boom` 权限 (默认为所有玩家开启)
+- 需要 `amp.boom` 权限 (默认为所有玩家开启)
 
 ### 2. 灵魂追踪系统 (`/st`)
 - `/st give` - 给予玩家一把"灵魂吞噬者"特殊剑
 - 支持 `///st give` 格式触发
 - 灵魂剑具有独特的名称和lore，用于追踪击杀统计
-- 需要 `aplug.soultracker` 权限 (默认为所有玩家开启)
+- 需要 `amp.soultracker` 权限 (默认为所有玩家开启)
 
 ## 安装方法
 
 1. 确保你的服务器是 Bukkit/Spigot/Paper 1.20 或更高版本
-2. 将 `APlugin-1.0-SNAPSHOT.jar` 文件放入服务器的 `plugins` 文件夹
+2. 将 `AMP-1.0-SNAPSHOT.jar` 文件放入服务器的 `plugins` 文件夹
 3. 重启服务器或使用 `/reload` 命令
 
 ## 使用说明
@@ -43,8 +43,8 @@ APlugin 是一个多功能的 Minecraft Bukkit/Spigot 服务器插件，集合�
 
 ## 权限节点
 
-- `aplug.boom` - 使用 `/boom` 命令 (默认: true)
-- `aplug.soultracker` - 使用 `/st` 命令 (默认: true)
+- `amp.boom` - 使用 `/boom` 命令 (默认: true)
+- `amp.soultracker` - 使用 `/st` 命令 (默认: true)
 
 ## 技术细节
 

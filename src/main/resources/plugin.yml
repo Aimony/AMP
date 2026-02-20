@@ -1,6 +1,6 @@
-name: APlugin
+name: AMP
 version: @version@
-main: io.github.aimony.APlugin
+main: io.github.aimony.AMP
 api-version: "1.20"
 author: Aimony
 description: 多功能插件集合
@@ -13,46 +13,46 @@ commands:
       /boom block 或 ///boom block - 自爆并破坏周围方块
       /boom timer <秒数> 或 ///boom timer <秒数> - 定时炸弹模式
       /boom give 或 ///boom give - 获取远程引爆器
-    permission: aplugin.boom
+    permission: amp.boom
     permission-message: 你没有权限使用此命令
   st:
     description: SoulTracker 主命令
     usage: /st give 或 ///st give
     aliases: [soultracker]
-    permission: aplugin.soultracker
+    permission: amp.soultracker
     permission-message: 你没有权限使用此命令
   fakemsg:
     description: 伪装成其他玩家发送消息
     usage: /fakemsg <玩家名> <消息> 或 ///fakemsg <玩家名> <消息>
     aliases: [fm]
-    permission: aplugin.fakemsg
+    permission: amp.fakemsg
     permission-message: 你没有权限使用此命令
   freeze:
     description: 冻结/解冻玩家（禁止移动），支持定时解冻
     usage: |
       /freeze <玩家名> 或 ///freeze <玩家名> - 永久冻结
       /freeze <玩家名> <秒数> 或 ///freeze <玩家名> <秒数> - 定时冻结
-    permission: aplugin.freeze
+    permission: amp.freeze
     permission-message: 你没有权限使用此命令
   bag:
     description: 打开指定玩家的背包进行操作
     usage: /bag <玩家名> 或 ///bag <玩家名>
-    permission: aplugin.bag
+    permission: amp.bag
     permission-message: 你没有权限使用此命令
 
 permissions:
-  aplugin.boom:
+  amp.boom:
     description: 允许使用 /boom 命令
     default: true
-  aplugin.soultracker:
+  amp.soultracker:
     description: 允许使用 /st 命令
     default: true
-  aplugin.fakemsg:
+  amp.fakemsg:
     description: 允许使用 /fakemsg 命令
     default: op
-  aplugin.freeze:
+  amp.freeze:
     description: 允许使用 /freeze 命令
     default: op
-  aplugin.bag:
+  amp.bag:
     description: 允许使用 /bag 命令
     default: op

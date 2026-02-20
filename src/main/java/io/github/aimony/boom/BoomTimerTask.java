@@ -1,6 +1,6 @@
 package io.github.aimony.boom;
 
-import io.github.aimony.APlugin;
+import io.github.aimony.AMP;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -59,7 +59,7 @@ public class BoomTimerTask extends BukkitRunnable {
         task.spawnHologram();
 
         // 每秒执行一次（20 ticks = 1 秒）
-        task.runTaskTimer(APlugin.getInstance(), 20L, 20L);
+        task.runTaskTimer(AMP.getInstance(), 20L, 20L);
 
         // 广播提示
         player.getWorld().getPlayers().forEach(p -> {
